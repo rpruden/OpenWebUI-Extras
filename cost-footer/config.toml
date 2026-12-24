@@ -1,0 +1,52 @@
+# Cost Footer settings. Copy to config.local.toml and edit that, or point
+# install.py at this file with --config. Only the [valves] block is read.
+# Values left equal to the built-in defaults are not stored, so they keep
+# showing "Default" in Open WebUI's valve editor.
+
+[valves]
+# Turn the footer on or off everywhere. Per-model and per-user Cost footer
+# settings still apply on top of this.
+enabled = true
+
+# Footer text. {variables} are filled in; the list and examples are in the
+# README. Literal text is stripped back out of the chat history by matching
+# this same template, so keep it recognisable.
+template = "[{localModelName}{rateLabel} · {replyCost} this reply · {convCost} chat]"
+
+# Currency shown in the footer, one of the dropdown values (USD, EUR, GBP,
+# CAD, AUD, JPY, CNY, INR, MXN, CHF, SEK, NOK, NZD, SGD, BRL, PLN, ZAR).
+# The symbol is picked automatically and the rate is the daily ECB rate from
+# frankfurter.app for anything but USD (needs outbound HTTPS; falls back to 1).
+# Override with currency_symbol / currency_rate in [valves.advanced] below.
+currency = "USD"
+
+# Models that show the footer by default: ["*"] = every model with a known
+# price, [] = none, or a list of model ids as shown in the dropdown, e.g.
+# ["gpt-6-luna", "deepseek-v4.1-flash"]. A model's own Cost footer setting and a user's
+# pick win over this.
+models = ["*"]
+
+# Advanced overrides are optional; leave them out for automatic behaviour:
+#   - prices come from the static snapshot refreshed by the "Refresh Cost
+#     Prices" button (or install.py --refresh-prices)
+#   - the source (and so the price-list prefix) is guessed from the provider
+#     base URL serving the model
+#   - off-peak rules come from the built-in table (Ollama Cloud DeepSeek
+#     models: 12:00-18:00 UTC weekday peak; DeepSeek API: 01:00-04:00 and
+#     06:00-10:00 UTC weekday peak; half price off-peak)
+# Uncomment and edit a [valves.advanced] table to override any of:
+#
+# [valves.advanced]
+# price_table = { "my-model" = [0.10, 0.01, 0.125, 0.50] }   # USD per 1M tokens: input, cached, cache write, output; [input, output] also works
+# model_source = { "my-model" = "openrouter" }
+# currency_rate = 0.92
+# currency_symbol = "€"
+# price_url = "https://example.com/prices.json"
+# debug = true
+#
+# [[valves.advanced.off_peak]]          # replaces the built-in rules
+# source = "ollama"                     # source name, or leave out for any
+# models = "deepseek*"                  # model id / name pattern(s)
+# windows = ["12-18"]                   # peak hours on weekdays, UTC
+# weekends = true                       # weekends are off-peak all day
+# multiplier = 0.5                      # cost multiplier while off-peak

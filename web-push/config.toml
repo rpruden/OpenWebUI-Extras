@@ -1,0 +1,82 @@
+# Open WebUI Web Push — settings for install.py
+#
+# Edit this file before installing (or afterwards and run install.py again).
+#
+# [valves]   copied into the owui_web_push function on the first install.
+#            After that the valves stored in Open WebUI are kept on re-install,
+#            so changes you make in the WebUI are not overwritten. Run
+#            install.py --reset-valves to overwrite them from this file.
+# [pill]     baked into push-client.js every time install.py runs, so a change
+#            here takes effect on the next install + page reload.
+
+[valves]
+
+# Master switch. false turns every push off without uninstalling anything.
+enabled = true
+
+# Maximum characters of reply / message text that go into the notification.
+body_chars = 170
+
+# A device that reported the app visible this recently is not pushed. Per device:
+# an open desktop tab never mutes your phone. Seconds.
+presence_grace_seconds = 120
+
+# Also push model replies in channels to the other channel members (only applies
+# when the caller passes metadata.variables.channel_id, as a channel bot app does).
+notify_channel_members = true
+
+# In a muted channel a direct @mention still pushes, the way Open WebUI's own
+# notification does ("Muted. Direct @mentions can still notify you.").
+# false makes a mute stop every push from that channel, mentions included.
+muted_channel_mentions = true
+
+# Comma separated user names (or emails or user ids) that never receive pushes,
+# e.g. a bot or service account. Names and emails are looked up in the database
+# in any letter case; a name that matches nothing is ignored.
+skip_to_users = ""
+
+# Comma separated user names (or emails or user ids) whose channel messages do
+# not push, e.g. bots or apps posting in channels. Their model replies still push
+# when the app passes metadata.variables.channel_id, so this avoids one push per
+# post plus one per reply. Names are matched as for skip_to_users.
+skip_from_users = ""
+
+# Comma separated channel names (or channel ids) that never push. Names are looked
+# up in the database in any letter case; a name that matches nothing is ignored.
+skip_channel_names = ""
+
+# true writes every push decision to the container log as "[owui-push]" lines.
+debug = false
+
+# Public https origin of your Open WebUI, e.g. "https://chat.example.com".
+# Makes the tap target in each push an absolute URL (iOS Declarative Web Push
+# needs that). Leave "" and taps still work on browsers that resolve relative links.
+public_origin = ""
+
+# What the number on the app icon counts:
+#   "conversations" -> one per unread conversation: a chat with any activity since
+#                      your last read, or a channel with a new message (recommended:
+#                      the number stays small and matches Open WebUI's unread marks)
+#   "messages"       -> every unread message: model replies in your chats, plus
+#                      messages from others in your channels (thread replies count)
+badge_mode = "conversations"
+
+[pill]
+
+# The bell ("Enable notifications") pill floating in the bottom-right corner.
+
+# Distance in pixels from the right edge of the window.
+right_px = 14
+
+# Distance in pixels above the bottom edge. The iPhone home-indicator inset is
+# added automatically on top of this, so keep it at 90 to clear the send button.
+bottom_px = 90
+
+# Background colour of the pill. Any CSS colour, e.g. "#1f2937" or "rgba(0,30,85,0.78)".
+background = "rgba(0,30,85,0.78)"
+
+# Colour of the bell and the text. Any CSS colour.
+color = "#eaf3ff"
+
+# 1px border colour of the pill. Any CSS colour; "transparent" removes it.
+border = "rgba(255,255,255,0.18)"

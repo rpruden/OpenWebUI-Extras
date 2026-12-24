@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# created by install.py in the Open WebUI data dir, never committed
+vapid.json
+vapid_private.pem
+report.log
+
+# your own copy of the settings (cp config.toml config.local.toml)
+config.local.toml
